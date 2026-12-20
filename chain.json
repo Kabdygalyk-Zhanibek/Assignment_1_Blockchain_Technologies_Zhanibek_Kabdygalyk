@@ -31,9 +31,38 @@
         "Just testing, before I use console for adding new Miners and Authors with records"
       ],
       "hash": "0020bab39c9d3b53ab10285f4e7c9c7d5a76582eb33bbed5f3e7942b2ae14a50"
+    },
+    {
+      "header": {
+        "index": 2,
+        "timestamp": 1797789147.7479317,
+        "prev_hash": "0020bab39c9d3b53ab10285f4e7c9c7d5a76582eb33bbed5f3e7942b2ae14a50",
+        "merkle_root": "d1ff6151e04de7ab4281f2f45f94c4d9a5ce19273869fb5abf8642df3fdd01be",
+        "miner": "Miner0",
+        "nonce": 121
+      },
+      "records": [
+        "reward -> Miner0: 50",
+        "Hello, hello"
+      ],
+      "hash": "007ca26292cf8eb4a8f8fd2ef769fea1290179aa267cca8bd566e5f6986efa06"
+    },
+    {
+      "header": {
+        "index": 3,
+        "timestamp": 1797790479.0059333,
+        "prev_hash": "007ca26292cf8eb4a8f8fd2ef769fea1290179aa267cca8bd566e5f6986efa06",
+        "merkle_root": "7b5b6f717e352425b9cf3ccb35c3e659d59646b3687795cdbe073724d968da9b",
+        "miner": "MinerNew",
+        "nonce": 155
+      },
+      "records": [
+        "reward -> MinerNew: 50"
+      ],
+      "hash": "00717ed55c773524d85d4dc5f68879e43594f0e3c00858020da516d50a7ee475"
     }
   ],
   "pending_records": [
-    "Hello, hello"
+    "Hi Hi! How are you~?"
   ]
 }
