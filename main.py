@@ -1,4 +1,6 @@
 # Начальные значения хэша (первые 32 бита дробных частей квадратных корней первых 8 простых чисел)
+import time
+
 H_INIT = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
     0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
@@ -67,26 +69,73 @@ def sha256(data: bytes) -> str:
 
     return "".join(f"{val:08x}" for val in h)
 
-def merkle_tree(data: list[str]) -> str:
-    hash = []
-    for x in data:
-        hash.append(sha256(bytes(x, "utf-8")))
+class merkle_tree:
+    def __init__(self) -> None:
+        self.just
 
-    while len(hash) > 1:
-        if len(hash) % 2 == 1:
-            hash.append(hash[-1])
-        save = []
-        for i in range(0, len(hash), 2):
-            x_1_2 = hash[i] + hash[i + 1]
-            save.append(sha256(bytes(x_1_2, "utf-8")))
-        hash = save
+    def merkle_tree(data: list[str]) -> str:
+        if not data:
+            return sha256(b"")
+        hashes = [sha256(x.encode("utf-8")) for x in data]
 
-    return hash[0]
+        while len(hashes) > 1:
+            if len(hashes) % 2 == 1:
+                hashes.append(hashes[-1])
+            save = []
+            for i in range(0, len(hashes), 2):
+                pair = hashes[i] + hashes[i + 1]
+                save.append(sha256(pair.encode("utf-8")))
+            hashes = save
+
+        return hashes[0]
+
+    def build_proof_artificial(records: list[str], index: int) -> list[tuple[str, str]]:
+        if index < 0 or index >= len(records):
+            raise IndexError("Record index out of range")
+        level = [sha256(r.encode("utf-8")) for r in records]
+        proof: list[tuple[str, str]] = []
+        idx = index
+        while len(level) > 1:
+            if len(level) % 2 == 1:
+                level.append(level[-1])
+            if idx % 2 == 0:
+                proof.append((level[idx + 1], "right"))
+            else:
+                proof.append((level[idx - 1], "left"))
+            level = [sha256((level[i] + level[i + 1]).encode("utf-8")) for i in range(0, len(level), 2)]
+            idx //= 2
+        return proof
+
+    def verify_proof_artificial(record: str, proof: list[tuple[str, str]], root: str) -> bool:
+        cur = sha256(record.encode("utf-8"))
+        for sibling_hash, side in proof:
+            pair = (sibling_hash + cur) if side == "left" else (cur + sibling_hash)
+            cur = sha256(pair.encode("utf-8"))
+        return cur == root.lower()
+
+class Block:
+    def __init__(self, index, data, pre_hash) -> None:
+        self.index = index
+        self.data = data
+        self.pre_hash = pre_hash
+        self.timestamp = time.time()
+        self.hash = self.block_hash()
+
+    def block_hash(self) -> int:
+        return sha256(f"{self.index}{self.data}{self.pre_hash}{self.timestamp}".encode("utf-8"))
 
 
 
 if __name__ == "__main__":
     array = ["A", "B"]
-    print(merkle_tree(array))
+    merkle_tree.build_proof_artificial(array, 0)
     print(sha256(bytes((sha256(b"A") + sha256(b"B")), "utf-8")))
-    
+    hash = ""
+    for x in range(80):
+        hash += "0"
+    hash0 = sha256(bytes(hash, "utf-8"))
+    first = Block(0, "A", hash0)
+    second = Block(1, "B", first.hash)
+    print(first.index, first.data, first.pre_hash, first.timestamp, first.hash)
+    print(second.index, second.data, second.pre_hash, second.timestamp, second.hash)
+
