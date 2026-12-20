@@ -1,0 +1,1 @@
+# Assignment_1_Blockchain_Technologies_Zhanibek_Kabdygalyk
