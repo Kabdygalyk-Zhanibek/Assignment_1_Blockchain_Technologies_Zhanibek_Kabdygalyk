@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    {
+      "header": {
+        "index": 0,
+        "timestamp": 1797778599.3707018,
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "merkle_root": "74a05578dc7fe0fd8ed496f9ae5dc11fd2efe86271e8a09e43b26b3e09eb1958",
+        "miner": "Miner1",
+        "nonce": 0
+      },
+      "records": [
+        "Genesis block: local chain initialized"
+      ],
+      "hash": "3b9ff0eab1f111dd8e76efe4a63164aff6a447e3f804abdbe1e7c8f7883a0b19"
+    }
+  ],
+  "pending_records": [
+    "Why are you looking for here?",
+    "Hi Hi! Looking for someone?",
+    "Have a nace day",
+    "Just testing, before I use console for adding new Miners and Authors with records"
+  ]
+}
