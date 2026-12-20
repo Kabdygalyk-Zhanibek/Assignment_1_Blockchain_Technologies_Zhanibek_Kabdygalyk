@@ -1,9 +1,5 @@
 from hash import sha256
 
-
-def __init__(self) -> None:
-    self.just
-
 def merkle_tree(data: list[str]) -> str:
     if not data:
         return sha256(b"")

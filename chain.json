@@ -13,12 +13,27 @@
         "Genesis block: local chain initialized"
       ],
       "hash": "3b9ff0eab1f111dd8e76efe4a63164aff6a447e3f804abdbe1e7c8f7883a0b19"
+    },
+    {
+      "header": {
+        "index": 1,
+        "timestamp": 1797780705.4393437,
+        "prev_hash": "3b9ff0eab1f111dd8e76efe4a63164aff6a447e3f804abdbe1e7c8f7883a0b19",
+        "merkle_root": "355c100febb4bf8d5b5db946b08a3410f736458c5c45d73f8a2a82f5496ac56b",
+        "miner": "Miner1",
+        "nonce": 450
+      },
+      "records": [
+        "reward -> Miner1: 50",
+        "Why are you looking for here?",
+        "Hi Hi! Looking for someone?",
+        "Have a nace day",
+        "Just testing, before I use console for adding new Miners and Authors with records"
+      ],
+      "hash": "0020bab39c9d3b53ab10285f4e7c9c7d5a76582eb33bbed5f3e7942b2ae14a50"
     }
   ],
   "pending_records": [
-    "Why are you looking for here?",
-    "Hi Hi! Looking for someone?",
-    "Have a nace day",
-    "Just testing, before I use console for adding new Miners and Authors with records"
+    "Hello, hello"
   ]
 }

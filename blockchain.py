@@ -39,17 +39,17 @@ class Block:
         self.hash = self.block_hash()
 
     def block_hash(self) -> str:
-        payload = json.dumps(asdict(self.header), sort_keys=True, separators=(",", ":"))
+        payload = json.dumps(asdict(self.header), sort_keys=True, separators=(",",":"))
         return sha256(payload.encode("utf-8"))
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "header": asdict(self.header),
-            "records": self.records,
-            "hash": self.hash,
+           "header": asdict(self.header),
+           "records": self.records,
+           "hash": self.hash,
         }
 
-def load_chain(path: str, genesis_miner: str = "Genesis") -> dict[str, Any]:  # [AI]
+def load_chain(path: str, genesis_miner: str ="Genesis") -> dict[str, Any]:  # [AI]
     if not os.path.exists(path):  # [AI]
         genesis = Block(
             index=0,
@@ -58,10 +58,10 @@ def load_chain(path: str, genesis_miner: str = "Genesis") -> dict[str, Any]:  # 
             miner=genesis_miner,
             nonce=0,
         )
-        state = {"blocks": [genesis.to_dict()], "pending_records": []}  # [AI]
+        state = {"blocks": [genesis.to_dict()],"pending_records": []}  # [AI]
         save_chain(path, state)  # [AI]
         return state  # [AI]
-    with open(path, "r", encoding="utf-8") as f:  # [AI]
+    with open(path,"r", encoding="utf-8") as f:  # [AI]
         return json.load(f)  # [AI]
 
 def save_chain(path: str, state: dict[str, Any]) -> None:  # [AI]
@@ -69,7 +69,7 @@ def save_chain(path: str, state: dict[str, Any]) -> None:  # [AI]
     os.makedirs(folder, exist_ok=True)  # [AI]
     fd, tmp_path = tempfile.mkstemp(prefix=".chain_", suffix=".tmp", dir=folder)  # [AI]
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:  # [AI]
+        with os.fdopen(fd,"w", encoding="utf-8") as f:  # [AI]
             json.dump(state, f, indent=2, ensure_ascii=False)  # [AI]
             f.flush()  # [AI]
             os.fsync(f.fileno())  # [AI]
@@ -97,13 +97,13 @@ def mine_block(path: str, miner: str, reward: int = 50) -> dict[str, Any]:
     nonce = 0
     while True:
         header.nonce = nonce
-        payload = json.dumps(asdict(header), sort_keys=True, separators=(",", ":"))
+        payload = json.dumps(asdict(header), sort_keys=True, separators=(",",":"))
         digest = sha256(payload.encode("utf-8"))
         if digest.startswith("00"):
             break
         nonce += 1
 
-    new_block = {"header": asdict(header), "records": records, "hash": digest}
+    new_block = {"header": asdict(header),"records": records,"hash": digest}
     blocks.append(new_block)
     state["pending_records"] = []
     save_chain(path, state)
@@ -112,22 +112,22 @@ def mine_block(path: str, miner: str, reward: int = 50) -> dict[str, Any]:
 def verify_chain(state: dict[str, Any]) -> tuple[bool, str]:
     blocks = state.get("blocks", [])
     if not blocks:
-        return False, "Empty chain (neural)"
+        return False,"Empty chain"
 
     for i, block in enumerate(blocks):
         h = block["header"]
         records = block["records"]
 
         if h["index"] != i:
-            return False, f"Block {i}: wrong block number (neural)"
+            return False, f"Block {i}: wrong block number"
         if i > 0 and h["prev_hash"] != blocks[i - 1]["hash"]:
-            return False, f"Block {i}: wrong previous hash (neural)"
+            return False, f"Block {i}: wrong previous hash"
         if merkle_tree(records) != h["merkle_root"]:
-            return False, f"Block {i}: wrong Merkle root (neural)"
-        payload = json.dumps(h, sort_keys=True, separators=(",", ":"))
+            return False, f"Block {i}: wrong Merkle root"
+        payload = json.dumps(h, sort_keys=True, separators=(",",":"))
         if sha256(payload.encode("utf-8")) != block["hash"]:
-            return False, f"Block {i}: wrong block hash (neural)"
+            return False, f"Block {i}: wrong block hash"
         if i > 0 and not block["hash"].startswith("00"):
-            return False, f"Block {i}: hash does not start with 00 (neural)"
+            return False, f"Block {i}: hash does not start with 00"
 
-    return True, "Blockchain is valid"
+    return True,"Blockchain is valid"

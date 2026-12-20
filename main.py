@@ -1,5 +1,5 @@
 import argparse
-from blockchain import *
+from blockchain import load_chain, save_chain, mine_block, verify_chain
 from merkle_tree import verify_proof_artificial, build_proof_artificial
 
 
@@ -21,9 +21,9 @@ def menu(miner: str, path: str, blocks_count: int, author: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--miner", default="Miner1")# I don't know why, but I write required=True in place It don't take data from chain.json
+    parser.add_argument("--miner", required=True)# I fixed
     parser.add_argument("--file", default="chain.json")
-    parser.add_argument("--author", default="Zhanibek KabdygalykS")
+    parser.add_argument("--author", required=True)
     args = parser.parse_args()
 
     while True:
