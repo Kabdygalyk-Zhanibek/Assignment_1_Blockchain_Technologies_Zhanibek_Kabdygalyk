@@ -3,9 +3,9 @@
 I forget create repoditory before
 
 when you run code you can
-add record to next block
+add record
 see what record you write
-how many record you get from past block
+info about your blcok
 test is your block is valid or not
 see info about blocks
 check record using merkle tree
