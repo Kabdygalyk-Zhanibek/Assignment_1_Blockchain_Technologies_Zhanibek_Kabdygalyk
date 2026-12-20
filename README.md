@@ -1,1 +1,3 @@
 # Assignment_1_Blockchain_Technologies_Zhanibek_Kabdygalyk
+
+I forget create repoditory before
